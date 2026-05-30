@@ -1,0 +1,23 @@
+{
+  "name": "simple-url-shortener",
+  "version": "1.0.0",
+  "description": "A premium URL shortener built with Express.js, SQLite, and Vanilla CSS.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "url",
+    "shortener",
+    "express",
+    "sqlite"
+  ],
+  "author": "Antigravity",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "sqlite3": "^5.1.7"
+  }
+}

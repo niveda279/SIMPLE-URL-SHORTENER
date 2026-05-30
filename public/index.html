@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VoltLink - Premium URL Shortener & Click Analytics</title>
+  <meta name="description" content="VoltLink is a free, modern URL shortener featuring gorgeous glassmorphism, instant link generation, visual QR codes, and real-time click statistics.">
+  
+  <!-- Premium Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- CSS Styling -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Ambient background lighting spheres -->
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+  <div class="ambient-glow glow-3"></div>
+
+  <div class="app-container">
+    <header class="app-header">
+      <div class="logo-container">
+        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" stroke="url(#logo-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs>
+            <linearGradient id="logo-grad" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#8B5CF6"/>
+              <stop offset="100%" stop-color="#3B82F6"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="logo-text">Volt<span class="logo-gradient">Link</span></span>
+      </div>
+      <p class="header-subtitle">Instantly shorten links, track real-time analytics, and create premium sharing experiences.</p>
+    </header>
+
+    <main class="main-content">
+      <!-- Navigation Tabs -->
+      <nav class="nav-tabs">
+        <button id="tab-shorten" class="tab-btn active">
+          <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+          </svg>
+          Shorten URL
+        </button>
+        <button id="tab-analytics" class="tab-btn">
+          <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 20V10" />
+            <path d="M12 20V4" />
+            <path d="M6 20v-6" />
+          </svg>
+          Click Analytics
+        </button>
+      </nav>
+
+      <!-- Glassmorphic Dashboard Card -->
+      <div class="glass-card">
+        
+        <!-- Tab 1: Shorten URL Form -->
+        <section id="panel-shorten" class="tab-panel active">
+          <h1 class="panel-title">Shorten a Long Link</h1>
+          <p class="panel-desc">Paste your long web URL below to receive a highly optimized, custom shortened link instantly.</p>
+          
+          <form id="shorten-form" class="shorten-form" novalidate>
+            <div class="input-wrapper">
+              <div class="input-icon-left">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+                  <path d="M2 12h20" />
+                </svg>
+              </div>
+              <input 
+                type="url" 
+                id="long-url-input" 
+                placeholder="https://example.com/very/long/path/name/here" 
+                required 
+                autocomplete="off"
+              >
+              <button type="submit" id="btn-submit-shorten" class="btn-primary">
+                <span>Shorten URL</span>
+                <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </button>
+            </div>
+            <div id="url-error-msg" class="validation-message"></div>
+          </form>
+
+          <!-- Loading state -->
+          <div id="shorten-loading" class="spinner-container hidden">
+            <div class="pulse-loader"></div>
+            <p>Optimizing your link...</p>
+          </div>
+
+          <!-- Result Area -->
+          <div id="shorten-result" class="result-card hidden">
+            <div class="result-header">
+              <span class="badge success-badge">Ready to share!</span>
+              <span id="result-badge-existing" class="badge info-badge hidden">Previously shortened</span>
+            </div>
+            
+            <div class="short-url-container">
+              <input type="text" id="short-url-output" readonly>
+              <button id="btn-copy-url" class="btn-copy" aria-label="Copy to clipboard">
+                <span class="copy-text">Copy</span>
+                <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <svg class="success-icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </button>
+            </div>
+
+            <div class="result-actions">
+              <a href="#" id="link-visit" target="_blank" class="btn-secondary">
+                Visit Link
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+              <button id="btn-view-result-analytics" class="btn-secondary">
+                Track Analytics
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 3v18h18" />
+                  <path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3" />
+                </svg>
+              </button>
+            </div>
+
+            <!-- Embedded QR Code -->
+            <div class="qr-code-section">
+              <div class="qr-box">
+                <img id="qr-code-img" src="" alt="QR code for shortened URL">
+              </div>
+              <div class="qr-info">
+                <h3>Visual Link QR Code</h3>
+                <p>Scan this high-resolution QR code directly with any mobile device camera to navigate to the original link instantly.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab 2: Analytics Panel -->
+        <section id="panel-analytics" class="tab-panel">
+          <h2 class="panel-title">Track Click Performance</h2>
+          <p class="panel-desc">Enter any VoltLink short code (e.g., if your link is <code>volt.lk/xyz123</code>, enter <code>xyz123</code>) to retrieve live, real-time access statistics.</p>
+
+          <form id="analytics-search-form" class="analytics-search-form" novalidate>
+            <div class="search-wrapper">
+              <input 
+                type="text" 
+                id="analytics-code-input" 
+                placeholder="Enter 6-digit short code (e.g. aB9d2E)" 
+                required 
+                maxlength="15" 
+                autocomplete="off"
+              >
+              <button type="submit" id="btn-search-analytics" class="btn-primary">
+                Search Code
+              </button>
+            </div>
+            <div id="analytics-error-msg" class="validation-message"></div>
+          </form>
+
+          <!-- Loading state for stats -->
+          <div id="analytics-loading" class="spinner-container hidden">
+            <div class="pulse-loader"></div>
+            <p>Retrieving performance metrics...</p>
+          </div>
+
+          <!-- Stats Dashboard Display -->
+          <div id="analytics-dashboard" class="analytics-dashboard hidden">
+            <div class="stats-overview-cards">
+              <div class="stat-card total-clicks-card">
+                <span class="stat-label">Total Clicks</span>
+                <span id="stat-clicks-value" class="stat-value">0</span>
+                <div class="stat-badge-trend">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                    <polyline points="17 6 23 6 23 12"></polyline>
+                  </svg>
+                  <span>Active Metrics</span>
+                </div>
+              </div>
+              <div class="stat-card time-card">
+                <span class="stat-label">Created On</span>
+                <span id="stat-created-value" class="stat-value-sub">May 30, 2026</span>
+                <span id="stat-created-time" class="stat-time-detail">12:00 PM</span>
+              </div>
+              <div class="stat-card time-card">
+                <span class="stat-label">Last Clicked</span>
+                <span id="stat-clicked-value" class="stat-value-sub">—</span>
+                <span id="stat-clicked-time" class="stat-time-detail">No clicks recorded</span>
+              </div>
+            </div>
+
+            <!-- URL Details section -->
+            <div class="url-details-table">
+              <div class="url-detail-row">
+                <span class="detail-label">Original URL</span>
+                <div class="detail-value">
+                  <a href="#" id="stat-long-url" target="_blank" rel="noopener"></a>
+                </div>
+              </div>
+              <div class="url-detail-row">
+                <span class="detail-label">Shortened URL</span>
+                <div class="detail-value">
+                  <a href="#" id="stat-short-url" target="_blank" rel="noopener"></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Error Redirect Notification -->
+    <div id="toast-error" class="toast-error hidden">
+      <div class="toast-content">
+        <svg class="toast-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+        <span id="toast-error-text">The shortened URL code was not found in our database.</span>
+      </div>
+      <button id="btn-close-toast" class="toast-close-btn">&times;</button>
+    </div>
+
+    <footer class="app-footer">
+      <p>&copy; 2026 VoltLink. Premium glassmorphic utility built with extreme responsiveness.</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
